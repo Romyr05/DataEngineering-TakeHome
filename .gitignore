@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.env
+output/*.csv
+profiling/*.csv
+profiling/*.xlsx
+!output/.gitkeep
+!profiling/.gitkeep
+data/*.csv
+!data/.gitkeep

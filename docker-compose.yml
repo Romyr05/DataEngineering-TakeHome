@@ -1,0 +1,24 @@
+services:
+  referral-pipeline:
+    build: .
+    environment:
+      DATA_DIR: /app/data
+      OUTPUT_DIR: /app/output
+      PROFILING_DIR: /app/profiling
+      DEFAULT_TIMEZONE: Asia/Jakarta
+      EXPECTED_OUTPUT_ROWS: "46"
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+      - ./profiling:/app/profiling
+    command: python pipeline.py
+
+  profiler:
+    build: .
+    environment:
+      DATA_DIR: /app/data
+      PROFILING_DIR: /app/profiling
+    volumes:
+      - ./data:/app/data:ro
+      - ./profiling:/app/profiling
+    command: python profiling.py
