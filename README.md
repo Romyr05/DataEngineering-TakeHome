@@ -12,59 +12,6 @@ A production-style batch ETL project for profiling referral source data, buildin
 6. Applies referral reward validation rules to identify legitimate versus suspicious outcomes.
 7. Writes the final strict-schema report to `output/referral_report.csv`.
 
-## Architecture
-
-```text
-                +-------------------+
-                |   data/*.csv      |
-                +---------+---------+
-                          |
-                          v
-+----------------+   +----+----+   +-------------------+
-| profiling.py   |   | io.py   |   | pipeline.py       |
-| column stats   |   | load    |   | orchestration     |
-+-------+--------+   +----+----+   +---------+---------+
-        |                 |                  |
-        v                 v                  v
-+----------------+   +-----------+   +-------------------+
-| profiling/     |   | transform |   | fraud_rules.py    |
-| CSV            |   | joins     |   | validations       |
-+----------------+   +-----+-----+   +---------+---------+
-                            |                   |
-                            +---------+---------+
-                                      v
-                         +-----------------------+
-                         | output/referral_report.csv |
-                         +-----------------------+
-```
-
-## Project Structure
-
-```text
-.
-├── config.py
-├── pipeline.py
-├── profiling.py
-├── referral_pipeline/
-│   ├── fraud_rules.py
-│   ├── io.py
-│   ├── logging_utils.py
-│   ├── profiling_utils.py
-│   ├── transform.py
-│   └── validation.py
-├── data/
-├── output/
-├── profiling/
-├── docs/
-│   ├── business_logic.md
-│   ├── data_dictionary.md
-│   └── engineer_guide.md
-├── tests/
-├── Dockerfile
-├── docker-compose.yml
-└── requirements.txt
-```
-
 ## Required Input Files
 
 Place these files in `data/`:
